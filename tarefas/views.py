@@ -1,7 +1,14 @@
 from django.shortcuts import render
-from django.http import HttpResponse
 
-def index(request):
-    return HttpResponse('<h1>Sistema de Gerenciamento de Tarefas de Rodrigo e Kauany</h1>')
+def login(request):
+    return render(request, 'login.html')
+
+def criartarefa(request):
+    return render(request, 'tarefasdecasa/criar_tarefa.html')
+
+def listatarefa(request):
+    return render(request, 'tarefasdecasa/lista_tarefas.html')
+
+
 
 
