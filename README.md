@@ -37,7 +37,7 @@ Para executar o projeto, é necessário ter instalado:
 2. Entre na pasta do projeto: cd projeto_tasks
 3. Crie um ambiente virtual: python -m venv venv
 4. Ative o ambiente virtual no Windows: venv\Scripts\activate
-5. Instale o Django: pip install django
+5. Instale as dependências: pip install -r requirements.txt 
 6. Execute as migrações do banco de dados: python manage.py migrate
 7. Inicie o servidor: python manage.py runserver
 8. Acesse o sistema pelo navegador: http://127.0.0.1:8000/
