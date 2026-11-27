@@ -17,4 +17,4 @@ class Tarefa(models.Model):
     criada_em = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.titulopy
+        return self.titulo

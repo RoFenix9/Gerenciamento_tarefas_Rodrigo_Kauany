@@ -103,130 +103,45 @@
                     <div class="card-body p-4">
 
                         <!-- Formulário -->
-                        <form method="POST" action="{% url 'editartarefa' tarefa.id %}" id="formTarefa">
+                        <form method="POST">
                             {% csrf_token %}
-
-                            <!-- Título -->
-                            <div class="mb-3">
-                                <label for="titulo" class="form-label fw-semibold">
-                                    Título <span class="text-danger">*</span>
-                                </label>
-
-                                <div class="input-group">
-                                    <span class="input-group-text">
-                                        <i class="bi bi-type"></i>
-                                    </span>
-
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="titulo"
-                                        name="titulo"
-                                        value="{{ tarefa.titulo }}"
-                                        placeholder="Digite o título da tarefa"
-                                        required
-                                        maxlength="100"
-                                    >
-                                </div>
-
-                                <div class="form-text">Máximo de 100 caracteres.</div>
-                            </div>
-
-                            <!-- Descrição -->
-                            <div class="mb-3">
-                                <label for="descricao" class="form-label fw-semibold">
-                                    Descrição
-                                </label>
-
-                                <div class="input-group">
-                                    <span class="input-group-text">
-                                        <i class="bi bi-text-paragraph"></i>
-                                    </span>
-
-                                    <textarea
-                                        class="form-control"
-                                        id="descricao"
-                                        name="descricao"
-                                        rows="3"
-                                        placeholder="Descreva a tarefa (opcional)"
-                                    >{{ tarefa.descricao }}</textarea>
-                                </div>
-                            </div>
-
-                            <!-- Categoria e Status -->
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="categoria" class="form-label fw-semibold">
-                                        <i class="bi bi-tags"></i> Categoria
-                                    </label>
-
-                                    <select class="form-select" id="categoria" name="categoria">
-                                        <option value="">Selecione...</option>
-
-                                        <option value="estudo" {% if tarefa.categoria == 'estudo' %}selected{% endif %}>
-                                            Estudo
-                                        </option>
-
-                                        <option value="trabalho" {% if tarefa.categoria == 'trabalho' %}selected{% endif %}>
-                                            Trabalho
-                                        </option>
-
-                                        <option value="pessoal" {% if tarefa.categoria == 'pessoal' %}selected{% endif %}>
-                                            Pessoal
-                                        </option>
-
-                                        <option value="configuracao" {% if tarefa.categoria == 'configuracao' %}selected{% endif %}>
-                                            Configuração
-                                        </option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6 mb-3">
-                                    <label for="status" class="form-label fw-semibold">
-                                        <i class="bi bi-flag"></i> Status
-                                    </label>
-
-                                    <select class="form-select" id="status" name="status">
-                                        <option value="pendente" {% if tarefa.status == 'pendente' %}selected{% endif %}>
-                                            Pendente
-                                        </option>
-
-                                        <option value="em_andamento" {% if tarefa.status == 'em_andamento' %}selected{% endif %}>
-                                            Em Andamento
-                                        </option>
-
-                                        <option value="concluida" {% if tarefa.status == 'concluida' %}selected{% endif %}>
-                                            Concluída
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <!-- Prazo -->
-                            <div class="mb-3">
-                                <label for="prazo" class="form-label fw-semibold">
-                                    <i class="bi bi-calendar-event"></i> Prazo
-                                </label>
-
-                                <input
-                                    type="date"
-                                    class="form-control"
-                                    id="prazo"
-                                    name="prazo"
-                                    value="{{ tarefa.prazo|date:'Y-m-d' }}"
-                                >
-                            </div>
-
-                            <!-- Botões -->
-                            <div class="d-flex justify-content-between mt-4">
-                                <a href="{% url 'listatarefa' %}" class="btn btn-outline-secondary">
-                                    <i class="bi bi-arrow-left"></i> Cancelar
-                                </a>
-
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="bi bi-check-lg"></i> Salvar Alterações
-                                </button>
-                            </div>
+                        
+                            <label>Título</label>
+                            <input type="text" name="titulo" value="{{ tarefa.titulo }}" class="form-control">
+                        
+                            <label>Descrição</label>
+                            <textarea name="descricao" class="form-control">{{ tarefa.descricao }}</textarea>
+                        
+                            <label>Categoria</label>
+                            <select name="categoria" class="form-select">
+                                <option value="">Sem categoria</option>
+                        
+                                {% for categoria in categorias %}
+                                    <option value="{{ categoria.nome }}"
+                                        {% if tarefa.categoria_id == categoria.id %}selected{% endif %}>
+                                        {{ categoria.nome }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        
+                            <label>Status</label>
+                            <select name="status" class="form-select">
+                                <option value="pendente" {% if not tarefa.concluida %}selected{% endif %}>
+                                    Pendente
+                                </option>
+                        
+                                <option value="concluida" {% if tarefa.concluida %}selected{% endif %}>
+                                    Concluída
+                                </option>
+                            </select>
+                        
+                            <label>Data de criação</label>
+                            <input type="text"
+                                   value="{{ tarefa.criada_em|date:'d/m/Y H:i' }}"
+                                   class="form-control"
+                                   readonly>
+                        
+                            <button type="submit" class="btn btn-primary mt-3">Salvar alterações</button>
                         </form>
 
                     </div>
