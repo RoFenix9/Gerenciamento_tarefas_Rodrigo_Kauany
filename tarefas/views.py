@@ -21,6 +21,7 @@ def login(request):
 
     return render(request, 'tarefasdecasa/login.html')
 
+
 def cadastro(request):
     if request.method == 'POST':
         usuario = request.POST.get('username')
@@ -28,13 +29,31 @@ def cadastro(request):
         senha = request.POST.get('password')
         confirmar = request.POST.get('confirmar')
 
-        if senha == confirmar:
-            User.objects.create_user(username=usuario, email=email, password=senha)
-            return redirect('login')
+        if User.objects.filter(username=usuario).exists():
+            return render(request, 'tarefasdecasa/cadastro.html', {
+                'erro': 'Esse nome de usuário já está cadastrado. Esqueceu sua senha? Entre em contato com a nossa equipe para realizar a mudança de senha.'
+            })
 
-        return render(request, 'tarefasdecasa/cadastro.html', {'erro': 'As senhas não são iguais.'})
+        if User.objects.filter(email=email).exists():
+            return render(request, 'tarefasdecasa/cadastro.html', {
+                'erro': 'Esse e-mail já está cadastrado. Esqueceu sua senha? Entre em contato com a nossa equipe para realizar a mudança de senha.'
+            })
+
+        if senha != confirmar:
+            return render(request, 'tarefasdecasa/cadastro.html', {
+                'erro': 'As senhas não são iguais.'
+            })
+
+        User.objects.create_user(
+            username=usuario,
+            email=email,
+            password=senha
+        )
+
+        return redirect('login')
 
     return render(request, 'tarefasdecasa/cadastro.html')
+
 
 def criartarefa(request):
     if request.method == 'POST':
